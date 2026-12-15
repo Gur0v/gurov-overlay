@@ -4,22 +4,6 @@ A Gentoo overlay for the packages I use every day. I keep ebuilds here when a pa
 
 <img src="https://wiki.gentoo.org/images/4/4c/Znurt.svg" width="150" />
 
-## Packages
-
-| Package | Description | Notes |
-| --- | --- | --- |
-| `app-misc/claude-desktop-bin` | Anthropic's Claude desktop application | Prebuilt binary, proprietary license |
-| `app-misc/ente-auth-bin` | Two-factor authenticator with end-to-end encrypted backups | Prebuilt upstream binary |
-| `sys-apps/bubblejail` | Bubblewrap-based sandboxing for desktop applications | |
-| `dev-python/lxns` | Python library to interact with Linux kernel namespaces | Dependency of bubblejail |
-| `games-action/prismlauncher` | Custom, open source Minecraft launcher | Newer than `::gentoo` |
-| `media-sound/easyeffects` | Audio effects and processing tools for PipeWire applications | |
-| `net-im/discord` | All-in-one voice and text chat | Newer than `::gentoo`, proprietary license |
-| `net-im/ayugram-desktop` | Desktop Telegram client with good customization and Ghost mode | Built from source |
-| `net-im/viber` | Free and secure calls and messages | Prebuilt binary, proprietary license |
-
-All ebuilds use the `~amd64` keyword. This overlay depends on `::gentoo` and `::guru`.
-
 ## Installation
 
 Add the overlay with `eselect repository`:
@@ -56,7 +40,7 @@ Some packages have non-free licenses (for example `app-misc/claude-desktop-bin`,
 
 ## Update checks
 
-Upstream versions are checked with [nvc](https://github.com/Gur0v/nvc). Each package has a `.nvc.ini` describing its upstream. `check-updates` compares the newest ebuild with what nvc reports:
+Upstream versions are checked with [nvc](https://github.com/Gur0v/nvc). Packages with a `.nvc.ini` next to their ebuilds are checked; it describes the package's upstream. `check-updates` compares the newest ebuild with what nvc reports:
 
 ```bash
 ./check-updates
