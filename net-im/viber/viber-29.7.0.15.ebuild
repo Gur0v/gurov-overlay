@@ -70,8 +70,17 @@ src_unpack() {
 src_install() {
 	dodir /opt
 	cp -a opt/viber "${ED}/opt/" || die
-	dosym -r /opt/viber/Viber /usr/bin/viber
+
+	# The bundled Qt aborts on the native Wayland platform with "Viber needs
+	# OpenGL: neither GLX nor EGL is available". It runs through XWayland.
+	cat > "${T}/viber" <<-'EOF' || die
+	#!/bin/sh
+	export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-xcb}"
+	exec /opt/viber/Viber "$@"
+	EOF
+	dobin "${T}/viber"
 
 	insinto /usr/share
 	doins -r usr/share/{applications,icons,metainfo,pixmaps,viber}
+	sed -i 's:^Exec=/opt/viber/Viber:Exec=viber:' "${ED}"/usr/share/applications/viber.desktop || die
 }
