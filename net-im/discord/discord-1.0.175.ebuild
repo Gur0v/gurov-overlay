@@ -3,208 +3,52 @@
 
 EAPI=8
 
-MY_PN="${PN/-bin/}"
-MY_PV="${PV/-r*/}"
-
-CHROMIUM_LANGS="
-	af am ar bg bn ca cs da de el en-GB en-US es es-419 et fa fi fil fr gu he hi
-	hr hu id it ja kn ko lt lv ml mr ms nb nl pl pt-BR pt-PT ro ru sk sl sr sv
-	sw ta te th tr uk ur vi zh-CN zh-TW
-"
-PYTHON_COMPAT=( python3_{11..15} )
-UPDATE_DISABLER_COMMIT="2f26748a667045d26bc19841f1a731b4be7a7514"
-
-inherit chromium-2 desktop linux-info optfeature python-single-r1 unpacker xdg
+inherit desktop optfeature xdg
 
 DESCRIPTION="All-in-one voice and text chat for gamers"
 HOMEPAGE="https://discord.com/"
-
-SRC_URI="
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/full.distro -> ${P}.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_desktop_core/1/full.distro
-		-> ${P}-${MY_PN}_desktop_core.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_erlpack/1/full.distro
-		-> ${P}-${MY_PN}_erlpack.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_spellcheck/1/full.distro
-		-> ${P}-${MY_PN}_spellcheck.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_utils/1/full.distro
-		-> ${P}-${MY_PN}_utils.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_voice/1/full.distro
-		-> ${P}-${MY_PN}_voice.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_zstd/1/full.distro
-		-> ${P}-${MY_PN}_zstd.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_rpc/1/full.distro
-		-> ${P}-${MY_PN}_rpc.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_game_utils/1/full.distro
-		-> ${P}-${MY_PN}_game_utils.distro
-	https://stable.dl2.discordapp.net/distro/app/stable/linux/x64/${MY_PV}/discord_krisp/1/full.distro
-		-> ${P}-${MY_PN}_krisp.distro
-	https://github.com/flathub/com.discordapp.Discord/raw/${UPDATE_DISABLER_COMMIT}/disable-breaking-updates.py
-		-> discord-disable-breaking-updates-${UPDATE_DISABLER_COMMIT}.py
-"
-S="${WORKDIR}/${MY_PN^}"
+SRC_URI="https://dl.discordapp.net/apps/linux/${PV}/${P}.tar.gz"
+S="${WORKDIR}/Discord"
 
 LICENSE="all-rights-reserved"
 SLOT="0"
 KEYWORDS="~amd64"
-
-IUSE="appindicator +seccomp wayland"
-REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RESTRICT="bindist mirror strip test"
-BDEPEND="app-arch/brotli"
+QA_PREBUILT="opt/discord/*"
+
 RDEPEND="
-	${PYTHON_DEPS}
-	>=app-accessibility/at-spi2-core-2.46.0:2
-	dev-libs/expat
-	dev-libs/glib:2
 	dev-libs/nspr
 	dev-libs/nss
-	dev-libs/wayland
 	media-libs/alsa-lib
-	media-libs/fontconfig
 	media-libs/mesa[gbm(+)]
 	net-print/cups
 	sys-apps/dbus
-	sys-apps/util-linux
-	sys-libs/glibc
-	x11-libs/cairo
-	x11-libs/libdrm
-	x11-libs/gdk-pixbuf:2
 	x11-libs/gtk+:3
-	x11-libs/libX11
 	x11-libs/libXScrnSaver
-	x11-libs/libXcomposite
-	x11-libs/libXdamage
-	x11-libs/libXext
-	x11-libs/libXfixes
-	x11-libs/libXrandr
-	x11-libs/libxcb
+	x11-libs/libdrm
+	x11-libs/libnotify
 	x11-libs/libxkbcommon
 	x11-libs/libxshmfence
-	x11-libs/pango
-	appindicator? ( dev-libs/libayatana-appindicator )
+	x11-themes/hicolor-icon-theme
 "
 
-DESTDIR="/opt/${MY_PN}"
-
-QA_PREBUILT="*"
-
-CONFIG_CHECK="~USER_NS"
-
-install_node_module() {
-	brotli -d "${DISTDIR}/${P}"-$1.distro -o "${T}"/$1.tar 2>/dev/null || die
-	unpack "${T}"/$1.tar || die
-	mv "${WORKDIR}"/files "${S}/resources/standalone_modules/$1" || die
-}
-
-src_unpack() {
-	# Upstream ships only an autoupdater. Fetch the archives it would download
-	# and install the modules where build_info.json's standaloneModules flag
-	# makes the app look for them. A new module needs a SRC_URI entry and an
-	# install_node_module call.
-	brotli -d "${DISTDIR}/${P}".distro -o "${T}/${P}.tar" 2>/dev/null || die
-	unpack "${T}/${P}.tar"
-	mv "${WORKDIR}"/files "${S}" || die
-	rm "${T}/${P}.tar" || die
-	mkdir "${S}/resources/standalone_modules" || die
-	install_node_module "discord_desktop_core"
-	install_node_module "discord_erlpack"
-	install_node_module "discord_spellcheck"
-	install_node_module "discord_utils"
-	install_node_module "discord_voice"
-	install_node_module "discord_zstd"
-	install_node_module "discord_rpc"
-	install_node_module "discord_game_utils"
-	install_node_module "discord_krisp"
-}
-
-src_configure() {
-	default
-	chromium_suid_sandbox_check_kernel_config
-}
-
-src_prepare() {
-	default
-	pushd "locales/" >/dev/null || die "location change for language cleanup failed"
-	chromium_remove_language_paks
-	popd >/dev/null || die "location reset for language cleanup failed"
-
-	sed --expression "s:@@DESTDIR@@:${DESTDIR}:" \
-		"${FILESDIR}/launcher-r1.sh" > "${T}/launcher.sh" || die "updating of exec location in launcher failed"
-
-	if use seccomp; then
-		sed --in-place --expression '/^EBUILD_SECCOMP=/s/false/true/' \
-			"${T}/launcher.sh" || die "sed failed for seccomp"
-	fi
-
-	if use wayland; then
-		sed --in-place --expression '/^EBUILD_WAYLAND=/s/false/true/' \
-			"${T}/launcher.sh" || die "sed failed for wayland"
-	fi
-
-	"${EPYTHON}" - <<-EOF || die "Failed updating build_info.json"
-	import json
-	with open("resources/build_info.json") as f:
-	    info = json.load(f)
-	info["disableUpdater"] = True
-	info["standaloneModules"] = True
-	info["newUpdater"] = False
-	with open("resources/build_info.json", "w") as f:
-	    json.dump(info, f, indent=2)
-	EOF
-}
-
 src_install() {
-	doicon -s 256 "${MY_PN}.png"
+	# The launcher reads launcher.conf next to its resolved path and downloads
+	# the application into ~/.config/discord on first run.
+	exeinto /opt/discord
+	doexe discord updater_bootstrap
+	insinto /opt/discord
+	doins launcher.conf
+	dosym -r /opt/discord/discord /usr/bin/discord
 
-	make_desktop_entry "${EPREFIX}/usr/bin/discord" Discord "${PN}" \
-	"Network;InstantMessaging;" \
-	"StartupWMClass=discord" \
-	"Path=${EPREFIX}/usr/bin"
-
-	exeinto "${DESTDIR}"
-
-	doexe "${MY_PN^}" chrome-sandbox libEGL.so libffmpeg.so libGLESv2.so libvk_swiftshader.so
-
-	insinto "${DESTDIR}"
-	doins chrome_100_percent.pak chrome_200_percent.pak icudtl.dat resources.pak snapshot_blob.bin v8_context_snapshot.bin
-	insopts -m0755
-	doins -r locales resources
-
-	# Chrome-sandbox requires the setuid bit to be specifically set.
-	# see https://github.com/electron/electron/issues/17972
-	fowners root "${DESTDIR}/chrome-sandbox"
-	fperms 4711 "${DESTDIR}/chrome-sandbox"
-
-	# Crashpad is included in the package once in a while and when it does, it must be installed.
-	# See #903616 and #890595
-	[[ -x chrome_crashpad_handler ]] && doins chrome_crashpad_handler
-
-	# https://bugs.gentoo.org/905289
-	newins "${DISTDIR}/discord-disable-breaking-updates-${UPDATE_DISABLER_COMMIT}.py" disable-breaking-updates.py
-	python_fix_shebang "${ED}/${DESTDIR}/disable-breaking-updates.py"
-
-	exeinto "/usr/bin"
-	newexe "${T}/launcher.sh" "discord" || die "failing to install launcher"
-
-	# https://bugs.gentoo.org/898912
-	if use appindicator; then
-		dosym ../../usr/lib64/libayatana-appindicator3.so /opt/discord/libappindicator3.so
-	fi
-
+	domenu discord.desktop
+	doicon -s 256 discord.png
 }
 
 pkg_postinst() {
 	xdg_pkg_postinst
 
-	optfeature_header "Install the following packages for additional support:"
-	optfeature "sound support" \
-		media-sound/pulseaudio media-sound/apulse[sdk] media-video/pipewire
-	optfeature "emoji support" media-fonts/noto-emoji
-	if has_version kde-plasma/kwin[-screencast] && use wayland; then
-		einfo " "
-		einfo "When using KWin on Wayland, the kde-plasma/kwin[screencast] USE flag"
-		einfo "must be enabled for screensharing."
-		einfo " "
-	fi
+	optfeature "PulseAudio support" media-libs/libpulse
+	optfeature "systray indicator support" dev-libs/libayatana-appindicator
+	optfeature "opening URLs and files" x11-misc/xdg-utils
 }
