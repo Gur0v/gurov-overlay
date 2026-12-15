@@ -10,8 +10,13 @@ A Gentoo overlay for the packages I use every day. I keep ebuilds here when a pa
 | --- | --- | --- |
 | `app-misc/claude-desktop-bin` | Anthropic's Claude desktop application | Prebuilt binary, proprietary license |
 | `app-misc/ente-auth-bin` | Two-factor authenticator with end-to-end encrypted backups | Prebuilt upstream binary |
+| `sys-apps/bubblejail` | Bubblewrap-based sandboxing for desktop applications | |
+| `dev-python/lxns` | Python library to interact with Linux kernel namespaces | Dependency of bubblejail |
+| `games-action/prismlauncher` | Custom, open source Minecraft launcher | Newer than `::gentoo` |
 | `media-sound/easyeffects` | Audio effects and processing tools for PipeWire applications | |
+| `net-im/discord` | All-in-one voice and text chat | Newer than `::gentoo`, proprietary license |
 | `net-im/ayugram-desktop` | Desktop Telegram client with good customization and Ghost mode | Built from source |
+| `net-im/viber` | Free and secure calls and messages | Prebuilt binary, proprietary license |
 
 All ebuilds use the `~amd64` keyword. This overlay depends on `::gentoo` and `::guru`.
 
@@ -47,7 +52,7 @@ Packages are `~amd64`, so you may need to accept the keyword in `/etc/portage/pa
 net-im/ayugram-desktop ~amd64
 ```
 
-Some packages have non-free licenses (for example `app-misc/claude-desktop-bin`). Accept them in `package.license` or `ACCEPT_LICENSE`.
+Some packages have non-free licenses (for example `app-misc/claude-desktop-bin`, `net-im/discord` and `net-im/viber`). Accept them in `package.license` or `ACCEPT_LICENSE`.
 
 ## Update checks
 
