@@ -20,7 +20,10 @@ KEYWORDS="~amd64"
 RESTRICT="bindist mirror strip test"
 QA_PREBUILT="opt/viber/*"
 
-BDEPEND="app-arch/xz-utils"
+BDEPEND="
+	app-arch/xz-utils
+	dev-util/patchelf
+"
 RDEPEND="
 	app-arch/brotli
 	app-arch/bzip2
@@ -67,20 +70,34 @@ src_unpack() {
 	unpack_deb "${DISTDIR}/${P}.deb"
 }
 
+src_prepare() {
+	default
+
+	# The bundled ICU has the soname of the system one but exports _78-suffixed
+	# symbols. Once loaded it is reused by the system libxml2 that Mesa's LLVM
+	# pulls in, which leaves Mesa without GLX configs and makes Viber abort with
+	# "Could not initialize GLX". Give the bundled copy its own soname.
+	local lib f
+	for lib in libicuuc libicui18n libicudata; do
+		mv "opt/viber/lib/${lib}.so.78" "opt/viber/lib/${lib}-viber.so.78" || die
+		patchelf --set-soname "${lib}-viber.so.78" "opt/viber/lib/${lib}-viber.so.78" || die
+	done
+	while IFS= read -r -d '' f; do
+		patchelf \
+			--replace-needed libicuuc.so.78 libicuuc-viber.so.78 \
+			--replace-needed libicui18n.so.78 libicui18n-viber.so.78 \
+			--replace-needed libicudata.so.78 libicudata-viber.so.78 \
+			"${f}" || die
+	done < <(find opt/viber -type f \( -name '*.so*' -o -name Viber -o -name QtWebEngineProcess \) \
+		-exec sh -c 'readelf -d "$1" 2>/dev/null | grep -q "NEEDED.*libicu\(uc\|i18n\|data\)\.so\.78"' _ {} \; -print0)
+}
+
 src_install() {
 	dodir /opt
 	cp -a opt/viber "${ED}/opt/" || die
 
-	# The bundled Qt aborts on the native Wayland platform with "Viber needs
-	# OpenGL: neither GLX nor EGL is available". It runs through XWayland.
-	cat > "${T}/viber" <<-'EOF' || die
-	#!/bin/sh
-	export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-xcb}"
-	exec /opt/viber/Viber "$@"
-	EOF
-	dobin "${T}/viber"
+	dosym -r /opt/viber/Viber /usr/bin/viber
 
 	insinto /usr/share
 	doins -r usr/share/{applications,icons,metainfo,pixmaps,viber}
-	sed -i 's:^Exec=/opt/viber/Viber:Exec=viber:' "${ED}"/usr/share/applications/viber.desktop || die
 }
