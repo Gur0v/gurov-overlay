@@ -26,6 +26,15 @@ Use Gentoo's [Developer Manual](https://devmanual.gentoo.org/) for policy. Find 
 - Prefer system libraries where upstream supports them. Keep patches in `files/`, explain why they're needed, and link upstream when possible. Prefer targeted patches over broad rewrites of build files. Comments should explain a constraint or when a workaround can go, not restate the code. Remove stale comments.
 - Keep `metadata.xml` current, including package-specific USE flags and known upstream IDs. Generate the thin `Manifest` with `pkgdev manifest` from the package directory. Review the distfile changes; don't edit hashes by hand.
 
+Start each overlay-authored ebuild with this header, followed by a blank line:
+
+```bash
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the BSD 3-Clause License
+```
+
+This header applies to the ebuild, not the packaged software. When adapting an existing ebuild, preserve its copyright and license notices.
+
 ## Check features and nested builds
 
 - Trace each changed USE flag through its dependency atoms, configure switches, and installed behavior. Disable features explicitly so installed libraries can't turn them on by accident. Use `REQUIRED_USE` for unsupported combinations. Test interacting flags together, as with Telegram's `webkit` and `wayland`.
