@@ -51,8 +51,7 @@ KEYWORDS="~amd64"
 IUSE="appindicator +seccomp wayland"
 REQUIRED_USE="${PYTHON_REQUIRED_USE}"
 RESTRICT="bindist mirror strip test"
-BDEPEND="app-arch/brotli
-	app-arch/zip"
+BDEPEND="app-arch/brotli"
 RDEPEND="
 	${PYTHON_DEPS}
 	>=app-accessibility/at-spi2-core-2.46.0:2
@@ -92,35 +91,31 @@ QA_PREBUILT="*"
 
 CONFIG_CHECK="~USER_NS"
 
-repackage_node_modules() {
+install_node_module() {
 	brotli -d "${DISTDIR}/${P}"-$1.distro -o "${T}"/$1.tar 2>/dev/null || die
 	unpack "${T}"/$1.tar || die
-	pushd "${WORKDIR}"/files 2>/dev/null || die
-	zip -rq "${WORKDIR}"/$1.zip . || die
-	popd 2>/dev/null || die
-	mv $1.zip "${S}"/resources/bootstrap/ || die
-	rm -r "${WORKDIR}"/files || die
+	mv "${WORKDIR}"/files "${S}/resources/standalone_modules/$1" || die
 }
 
 src_unpack() {
-	# Upstream ships only an autoupdater. Fetch the archives it would download and
-	# zip the Node modules into resources/bootstrap so the app installs them on first
-	# launch. files/manifest.json lists the modules to bootstrap.
+	# Upstream ships only an autoupdater. Fetch the archives it would download
+	# and install the modules where build_info.json's standaloneModules flag
+	# makes the app look for them. A new module needs a SRC_URI entry and an
+	# install_node_module call.
 	brotli -d "${DISTDIR}/${P}".distro -o "${T}/${P}.tar" 2>/dev/null || die
 	unpack "${T}/${P}.tar"
 	mv "${WORKDIR}"/files "${S}" || die
 	rm "${T}/${P}.tar" || die
-	# New modules need a SRC_URI entry and a repackage_node_modules call. Compare
-	# upstream's resources/bootstrap/manifest.json with files/manifest.json.
-	repackage_node_modules "discord_desktop_core"
-	repackage_node_modules "discord_erlpack"
-	repackage_node_modules "discord_spellcheck"
-	repackage_node_modules "discord_utils"
-	repackage_node_modules "discord_voice"
-	repackage_node_modules "discord_zstd"
-	repackage_node_modules "discord_rpc"
-	repackage_node_modules "discord_game_utils"
-	repackage_node_modules "discord_krisp"
+	mkdir "${S}/resources/standalone_modules" || die
+	install_node_module "discord_desktop_core"
+	install_node_module "discord_erlpack"
+	install_node_module "discord_spellcheck"
+	install_node_module "discord_utils"
+	install_node_module "discord_voice"
+	install_node_module "discord_zstd"
+	install_node_module "discord_rpc"
+	install_node_module "discord_game_utils"
+	install_node_module "discord_krisp"
 }
 
 src_configure() {
@@ -146,7 +141,17 @@ src_prepare() {
 		sed --in-place --expression '/^EBUILD_WAYLAND=/s/false/true/' \
 			"${T}/launcher.sh" || die "sed failed for wayland"
 	fi
-	cp "${FILESDIR}/manifest.json" resources/bootstrap/manifest.json || die "Failed copying manifest.json"
+
+	"${EPYTHON}" - <<-EOF || die "Failed updating build_info.json"
+	import json
+	with open("resources/build_info.json") as f:
+	    info = json.load(f)
+	info["disableUpdater"] = True
+	info["standaloneModules"] = True
+	info["newUpdater"] = False
+	with open("resources/build_info.json", "w") as f:
+	    json.dump(info, f, indent=2)
+	EOF
 }
 
 src_install() {
