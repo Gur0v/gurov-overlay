@@ -1,7 +1,5 @@
 # gurov-overlay
 
-> **Heads up:** I've switched to Exherbo Linux, so I won't be updating this overlay for now. That may change if I come back to Gentoo, but no promises, I'll decide when I decide lol. Existing ebuilds stay available, just don't expect version bumps or fixes in the meantime.
-
 To save myself (and upstream reviewers) some back-and-forth, I decided to spin up my own overlay for the packages I use every day.
 
 <img src="https://wiki.gentoo.org/images/4/4c/Znurt.svg" width="150" />
