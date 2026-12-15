@@ -1,0 +1,43 @@
+#!/bin/bash
+# Report packages whose upstream version is newer than the newest ebuild.
+# Each package's upstream is described by a .nvc.ini next to its ebuilds.
+# Set NVC to use an nvc binary that is not in PATH.
+set -u
+
+cd "$(dirname "$0")" || exit 1
+nvc=${NVC:-nvc}
+command -v "$nvc" >/dev/null || { echo "check-updates: nvc not found; set NVC" >&2; exit 1; }
+
+conf=$(mktemp) || exit 1
+trap 'rm -f "$conf"' EXIT
+
+declare -A dir
+for ini in */*/.nvc.ini; do
+	pkg=${ini%/.nvc.ini}
+	dir[${pkg#*/}]=$pkg
+	cat "$ini" >>"$conf"
+	echo >>"$conf"
+done
+
+out=$("$nvc" -c "$conf")
+status=$?
+
+while IFS=$'\t' read -r name upstream; do
+	[[ -n $name ]] || continue
+	best=
+	for e in "${dir[$name]}"/*.ebuild; do
+		v=${e##*/}; v=${v%.ebuild}; v=${v#"$name"-}; v=${v%-r[0-9]*}
+		[[ $v == 9999* ]] && continue
+		best=$(printf '%s\n%s\n' "$best" "$v" | sort -V | tail -n1)
+	done
+	if [[ $best == "$upstream" ]]; then
+		printf '%-28s %s\n' "${dir[$name]}" "$best (up to date)"
+	elif [[ $(printf '%s\n%s\n' "$best" "$upstream" | sort -V | tail -n1) == "$upstream" ]]; then
+		printf '%-28s %s\n' "${dir[$name]}" "$best -> $upstream"
+	else
+		printf '%-28s %s\n' "${dir[$name]}" "$best (ahead of upstream $upstream)"
+	fi
+done <<<"$out"
+
+# nvc reports project errors on stderr and exits nonzero.
+exit $status

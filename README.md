@@ -49,6 +49,16 @@ net-im/ayugram-desktop ~amd64
 
 Some packages have non-free licenses (for example `app-misc/claude-desktop-bin`). Accept them in `package.license` or `ACCEPT_LICENSE`.
 
+## Update checks
+
+Upstream versions are checked with [nvc](https://github.com/Gur0v/nvc). Each package has a `.nvc.ini` describing its upstream. `check-updates` compares the newest ebuild with what nvc reports:
+
+```bash
+./check-updates
+```
+
+It needs `nvc` in `PATH`, or set `NVC=/path/to/nvc`. It exits nonzero if any check fails. When adding a package, add a `.nvc.ini` next to its ebuilds, using the package name as the section name.
+
 ## Maintenance
 
 I may drop packages at any time. If GURU starts actively maintaining one, I'll usually drop my copy to avoid doing the work twice. I may also drop packages I no longer use. If you rely on something I've removed, open an issue and I'll consider bringing it back.
