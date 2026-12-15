@@ -6,7 +6,7 @@ To save myself (and upstream reviewers) some back-and-forth, I decided to spin u
 
 ## How to add this overlay
 
-The easiest way to add this repository is with `eselect repository`.
+Use `eselect repository` to add the overlay.
 
 **1. Enable the overlay:**
 
@@ -28,8 +28,6 @@ sudo emerge app-eselect/eselect-repository
 
 ## About
 
-I created this overlay to give myself more control and flexibility over the packages I maintain. It mainly contains software I use regularly that is either not available in Gentoo or GURU, or is present there but not maintained at a level that meets my needs, or where I have a specific reason to maintain my own ebuild.
+I keep ebuilds here when a package isn’t in Gentoo or GURU, the version there doesn’t meet my needs, or I have another reason to maintain my own.
 
-Packages may be removed at any time. If something becomes actively maintained in GURU, I will usually drop my version rather than maintain duplicate ebuilds.
-
-I may also remove packages I no longer use. If I remove something you depend on, feel free to open an issue and I will consider restoring it.
+I may drop packages at any time. If GURU starts actively maintaining one, I’ll usually drop my copy to avoid doing the work twice. I may also drop packages I no longer use. If you rely on something I’ve removed, open an issue and I’ll consider bringing it back.
