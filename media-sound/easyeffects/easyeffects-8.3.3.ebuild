@@ -13,6 +13,7 @@ SRC_URI="https://github.com/wwmm/${PN}/archive/refs/tags/v${PV}.tar.gz -> ${P}.t
 
 LICENSE="GPL-3+"
 SLOT="0"
+KEYWORDS="~amd64"
 
 RDEPEND="
 	dev-cpp/tbb:=

@@ -1,0 +1,16 @@
+# Generated Portage files
+/metadata/md5-cache/
+/metadata/timestamp*
+/distfiles/
+/work/
+
+# Editor backups and OS files
+*~
+*.bak
+*.swp
+*.swo
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.py[cod]
