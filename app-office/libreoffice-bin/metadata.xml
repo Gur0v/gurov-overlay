@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+    <maintainer type="person">
+        <email>thuggerthugger1@duck.com</email>
+        <name>Gurov</name>
+    </maintainer>
+    <longdescription>
+        LibreOffice is a free office suite. This is the binary version of
+        LibreOffice, built by The Document Foundation.
+    </longdescription>
+    <use>
+        <flag name="offlinehelp">Install help files locally instead of using the LibreOffice Wiki</flag>
+    </use>
+    <upstream>
+        <remote-id type="github">LibreOffice/core</remote-id>
+    </upstream>
+</pkgmetadata>
