@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+    <maintainer type="person">
+        <email>thuggerthugger1@duck.com</email>
+        <name>Gurov</name>
+    </maintainer>
+    <use>
+        <flag name="qt6">Install the Qt 6 UI shim so Trivalent uses Qt dialogs</flag>
+    </use>
+    <upstream>
+        <bugs-to>https://github.com/secureblue/Trivalent/issues</bugs-to>
+        <remote-id type="github">secureblue/Trivalent</remote-id>
+    </upstream>
+</pkgmetadata>
