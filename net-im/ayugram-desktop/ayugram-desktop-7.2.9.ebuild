@@ -167,6 +167,10 @@ src_configure() {
 	append-cppflags -DNDEBUG
 	append-cxxflags -Wno-free-nonheap-object
 
+	# The bundled icudt78_dat is exported and overrides the system ICU data,
+	# so WebKit's helper aborts on time zone lookup when opening a webview.
+	append-ldflags -Wl,--exclude-libs,ALL
+
 	local no_webkit_wayland=$(use webkit && use wayland && echo no || echo yes)
 	local use_webkit_wayland=$(use webkit && use wayland && echo yes || echo no)
 
