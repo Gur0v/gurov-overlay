@@ -153,6 +153,13 @@ src_prepare() {
 			-i Telegram/lib_webview/webview/platform/linux/webview_linux_compositor.h || die
 	fi
 
+	# The bundled icudt78_dat is exported and overrides the system ICU data,
+	# so WebKit's helper aborts on time zone lookup when opening a webview.
+	# Only the final executable gets this: g-ir-scanner links helpers that
+	# need the hidden *_get_type symbols.
+	sed -i '/^add_executable(Telegram /a target_link_options(Telegram PRIVATE LINKER:--exclude-libs,ALL)' \
+		Telegram/CMakeLists.txt || die
+
 	rm cmake/external/glib/cppgir/expected-lite/example/CMakeLists.txt || die
 	rm cmake/external/glib/cppgir/expected-lite/test/CMakeLists.txt || die
 	rm cmake/external/glib/cppgir/expected-lite/CMakeLists.txt || die
@@ -166,10 +173,6 @@ src_configure() {
 	filter-flags -fno-delete-null-pointer-checks
 	append-cppflags -DNDEBUG
 	append-cxxflags -Wno-free-nonheap-object
-
-	# The bundled icudt78_dat is exported and overrides the system ICU data,
-	# so WebKit's helper aborts on time zone lookup when opening a webview.
-	append-ldflags -Wl,--exclude-libs,ALL
 
 	local no_webkit_wayland=$(use webkit && use wayland && echo no || echo yes)
 	local use_webkit_wayland=$(use webkit && use wayland && echo yes || echo no)
