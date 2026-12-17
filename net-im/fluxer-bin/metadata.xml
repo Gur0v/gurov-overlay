@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+    <maintainer type="person">
+        <email>thuggerthugger1@duck.com</email>
+        <name>Gurov</name>
+    </maintainer>
+    <longdescription>
+        Fluxer is a free and open source instant messaging and VoIP chat app
+        for friends, groups and communities. This is the stable desktop client
+        built by upstream.
+    </longdescription>
+    <upstream>
+        <bugs-to>https://github.com/fluxerapp/fluxer/issues</bugs-to>
+        <doc>https://docs.fluxer.app/</doc>
+        <remote-id type="github">fluxerapp/fluxer</remote-id>
+    </upstream>
+</pkgmetadata>
