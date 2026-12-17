@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+    <maintainer type="person">
+        <email>thuggerthugger1@duck.com</email>
+        <name>Gurov</name>
+    </maintainer>
+    <longdescription>
+        Pre-built XanMod long-term-support kernel compiled for x86-64-v3 CPUs
+        (linux-xanmod-lts-x64v3), installed through installkernel like
+        sys-kernel/gentoo-kernel-bin.
+    </longdescription>
+    <upstream>
+        <remote-id type="sourceforge">xanmod</remote-id>
+        <remote-id type="github">xanmod/linux</remote-id>
+    </upstream>
+</pkgmetadata>
