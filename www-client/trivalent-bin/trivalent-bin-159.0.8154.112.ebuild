@@ -9,7 +9,7 @@ inherit rpm xdg
 DESCRIPTION="Hardened Chromium for desktop Linux, inspired by Vanadium"
 HOMEPAGE="https://github.com/secureblue/Trivalent"
 
-MY_P="${PV}-449345.x86_64.rpm"
+MY_P="${PV}-449385.x86_64.rpm"
 SRC_URI="
 	https://repo.secureblue.dev/Packages/trivalent-${MY_P}
 	qt6? ( https://repo.secureblue.dev/Packages/trivalent-qt6-ui-${MY_P} )
