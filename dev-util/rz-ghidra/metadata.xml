@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thuggerthugger1@duck.com</email>
+		<name>Gurov</name>
+	</maintainer>
+	<longdescription>
+		Integration of the Ghidra decompiler and Sleigh disassembler for Rizin,
+		providing the pdg command and, optionally, a Cutter decompiler widget.
+		Each release works only with the matching Rizin release series.
+	</longdescription>
+	<use>
+		<flag name="cutter">Build the decompiler plugin for Cutter</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">rizinorg/rz-ghidra</remote-id>
+	</upstream>
+</pkgmetadata>
