@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thuggerthugger1@duck.com</email>
+		<name>Gurov</name>
+	</maintainer>
+	<longdescription>
+		LIEF parses, modifies and abstracts ELF, PE, Mach-O, COFF, DEX, OAT, VDEX
+		and ART executable formats. This package builds the Python bindings.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">lief-project/LIEF</remote-id>
+		<remote-id type="pypi">lief</remote-id>
+	</upstream>
+</pkgmetadata>
