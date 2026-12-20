@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thuggerthugger1@duck.com</email>
+		<name>Gurov</name>
+	</maintainer>
+	<longdescription>
+		Local copy of getuto that accepts any app-alternatives/gpg provider
+		(including Sequoia) instead of requiring the reference or FreePG one.
+	</longdescription>
+	<upstream>
+		<remote-id type="github">projg2/getuto</remote-id>
+	</upstream>
+</pkgmetadata>
