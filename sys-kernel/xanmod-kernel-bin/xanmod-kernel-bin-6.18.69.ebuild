@@ -6,7 +6,7 @@ EAPI=8
 inherit kernel-install unpacker
 
 MY_KV="${PV}-x64v3-xanmod1"
-MY_BUILD="0~20261214.g1c23b3f"
+MY_BUILD="0~20261219.gb7eb64a"
 MY_BASE="https://sourceforge.net/projects/xanmod/files/releases/lts/${PV}-xanmod1/${PV}-x64v3-xanmod1"
 MY_IMAGE="linux-image-${MY_KV}_${MY_KV}-${MY_BUILD}_amd64.deb"
 MY_HEADERS="linux-headers-${MY_KV}_${MY_KV}-${MY_BUILD}_amd64.deb"
