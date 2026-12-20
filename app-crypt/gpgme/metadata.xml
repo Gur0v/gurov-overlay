@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thuggerthugger1@duck.com</email>
+		<name>Gurov</name>
+	</maintainer>
+	<longdescription>
+		Local copy of GPGME that accepts any app-alternatives/gpg provider
+		(including Sequoia) instead of requiring the reference or FreePG one.
+	</longdescription>
+	<use>
+		<flag name="common-lisp">Build the Common Lisp bindings</flag>
+	</use>
+	<upstream>
+		<remote-id type="cpe">cpe:/a:gnupg:gpgme</remote-id>
+	</upstream>
+</pkgmetadata>
