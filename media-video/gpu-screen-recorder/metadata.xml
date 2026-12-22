@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thuggerthugger1@duck.com</email>
+		<name>Gurov</name>
+	</maintainer>
+	<use>
+		<flag name="nvidia">Support NVENC on NVIDIA GPUs and preserve video memory across suspend</flag>
+		<flag name="portal">Capture through the XDG desktop portal on Wayland</flag>
+		<flag name="pipewire">Record the audio of a single application through PipeWire</flag>
+		<flag name="x264">Software H.264 encoding through <pkg>media-libs/x264</pkg></flag>
+	</use>
+</pkgmetadata>
