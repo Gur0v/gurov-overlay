@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>thuggerthugger1@duck.com</email>
+		<name>Gurov</name>
+	</maintainer>
+	<use>
+		<flag name="multicall">Unsupported, present for reverse dependencies</flag>
+	</use>
+	<upstream>
+		<remote-id type="github">uutils/coreutils</remote-id>
+	</upstream>
+</pkgmetadata>

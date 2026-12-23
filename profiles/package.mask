@@ -1,0 +1,3 @@
+# Gurov <thuggerthugger1@duck.com> (2026-12-23)
+# Replaces GNU coreutils with links to uutils. Unmask to opt in.
+sys-apps/coreutils
